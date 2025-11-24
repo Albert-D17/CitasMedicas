@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"com.miempresa.citasmedicas"},{"l":"com.miempresa.citasmedicas.controller"},{"l":"com.miempresa.citasmedicas.model"},{"l":"com.miempresa.citasmedicas.service"},{"l":"com.miempresa.citasmedicas.view"}];updateSearchResults();

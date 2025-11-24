@@ -1,0 +1,204 @@
+@startuml
+title Sistema de Gestión Médica - Diagrama de Clases
+
+' ==============================
+' CLASE: USUARIO
+' ==============================
+class Usuario {
+    - idUsuario : int
+    - nombre : String
+    - apellido : String
+    - correo : String
+    - telefono : String
+    - estado : String
+    - contraseña : String
+    --
+    + getIdUsuario() : int
+    + setIdUsuario(idUsuario : int) : void
+    + getNombre() : String
+    + setNombre(nombre : String) : void
+    + getApellido() : String
+    + setApellido(apellido : String) : void
+    + getCorreo() : String
+    + setCorreo(correo : String) : void
+    + getTelefono() : String
+    + setTelefono(telefono : String) : void
+    + getEstado() : String
+    + setEstado(estado : String) : void
+    + getContraseña() : String
+    + setContraseña(contraseña : String) : void
+    + actualizarDatos() : void
+}
+
+' ==============================
+' CLASE: PACIENTE
+' ==============================
+class Paciente {
+    - idPaciente : int
+    - historialClinico : HistorialClinico
+    --
+    + listarPacientes() : List<Paciente>
+    + setHistorial(historial : HistorialClinico) : void
+    + solicitarCita(medico : Medico, fecha : String, especialidad : String) : CitaMedica
+    + verResultadosCitas() : void
+}
+
+' ==============================
+' CLASE: HISTORIAL CLÍNICO
+' ==============================
+class HistorialClinico {
+    - idHistorial : int
+    - diagnostico : String
+    - fechaCreacion : Date
+    - listaRecetasMedicas : List<RecetaMedica>
+    --
+    + getIdHistorial() : int
+    + setIdHistorial(idHistorial : int) : void
+    + getDiagnostico() : String
+    + setDiagnostico(diagnostico : String) : void
+    + getFechaCreacion() : Date
+    + setFechaCreacion(fecha : Date) : void
+    + agregarReceta(receta : RecetaMedica) : void
+}
+
+' ==============================
+' CLASE: RECETA MÉDICA
+' ==============================
+class RecetaMedica {
+    - idReceta : int
+    - descripcion : String
+    - fechaEmision : Date
+    - listaRecetasMedicas : List<RecetaMedica>
+    --
+    + getIdReceta() : int
+    + setIdReceta(idReceta : int) : void
+    + getDescripcion() : String
+    + setDescripcion(descripcion : String) : void
+    + getFechaEmision() : Date
+    + setFechaEmision(fecha : Date) : void
+}
+
+' ==============================
+' CLASE: CITA MÉDICA
+' ==============================
+class CitaMedica {
+    - idCita : int
+    - fecha : Date
+    - hora : String
+    - estado : String
+    - paciente: Paciente
+    - medico: Medico
+    - consultorio : Consultorio
+    --
+    + getIdCita() : int
+    + setIdCita(idCita : int) : void
+    + getFecha() : Date
+    + setFecha(fecha : Date) : void
+    + getHora() : String
+    + setHora(hora : String) : void
+    + getEstado() : String
+    + setEstado(estado : String) : void
+    + getConsultorio() : Consultorio
+    + setConsultorio(consultorio : Consultorio) : void
+    + confirmarAsistencia() : void
+}
+
+' ==============================
+' CLASE: MÉDICO
+' ==============================
+class Medico {
+    - idMedico : int
+    - especialidad : String
+    - consultoria: Consultorio
+    --
+    + listarMedicos() : List<Medico>
+    + setEspecialidad(especialidad : String) : void
+    + atenderCita(cita : CitaMedica) : void
+    + crearHistorialClinico(paciente : Paciente) : HistorialClinico
+}
+
+' ==============================
+' CLASE: RECEPCIONISTA
+' ==============================
+class Recepcionista {
+    - idRecepcionista : int
+    - listaRecepcionistas : List<Recepcionista>
+    --
+    + gestionarCita(paciente : Paciente, medico : Medico, fecha : Date, hora : String, consultorio : Consultorio) : CitaMedica
+    + asignarConsultorio(cita : CitaMedica, consultorio : Consultorio) : void
+}
+
+' ==============================
+' CLASE: ADMINISTRADOR
+' ==============================
+class Administrador {
+    - idAdmin : int
+    - listaAdministradores : List<Administrador>
+    --
+    + crearUsuario(usuario : Usuario) : void
+    + eliminarUsuario(usuario : Usuario) : void
+    + modificarUsuario(usuario : Usuario) : void
+    + gestionarSede(sede : Sede) : void
+    + gestionarConsultorios() : void
+}
+
+' ==============================
+' CLASE: SEDE
+' ==============================
+class Sede {
+    - idSede : int
+    - nombre : String
+    - direccion : String
+    - listaConsultorios : List<Consultorio>
+    --
+    + getIdSede() : int
+    + setIdSede(idSede : int) : void
+    + getNombre() : String
+    + setNombre(nombre : String) : void
+    + getDireccion() : String
+    + setDireccion(direccion : String) : void
+}
+
+' ==============================
+' CLASE: CONSULTORIO
+' ==============================
+class Consultorio {
+    - idConsultorio : int
+    - numero : String
+    - tipo : String
+    - disponibilidad : boolean
+    - ubicacion : String
+    - sede: Sede
+    --
+    + listarConsultorios() : List<Consultorio>
+    + getIdConsultorio() : int
+    + setIdConsultorio(id : int) : void
+    + getNumero() : String
+    + setNumero(numero : String) : void
+    + getTipo() : String
+    + setTipo(tipo : String) : void
+    + getUbicacion() : String
+    + setUbicacion(ubicacion : String) : void
+    + verificarDisponibilidad() : boolean
+    + actualizarDisponibilidad(estado : boolean) : void
+}
+
+' ==============================
+' RELACIONES ENTRE CLASES
+' ==============================
+Usuario <|-- Paciente
+Usuario <|-- Medico
+Usuario <|-- Recepcionista
+Usuario <|-- Administrador
+
+HistorialClinico "1" --* "1" Paciente : posee >
+RecetaMedica "1" --* "*" HistorialClinico : contiene >
+Paciente "1" --o "*" CitaMedica : solicita >
+Medico "1" --> "o" CitaMedica : atiende >
+Recepcionista "1" --> "*" CitaMedica : agenda >
+Administrador "1" --> "*" Sede : gestiona >
+Consultorio "1" --* "*" Sede : contiene >
+Medico "1" --o "1" Consultorio : trabaja_en >
+CitaMedica "*" --o "1" Consultorio : se_realiza_en >
+
+@enduml
